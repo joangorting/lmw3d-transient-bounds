@@ -1,0 +1,5 @@
+name = "lmw"
+version = "1.0.0-rc.2"
+defaultTargets = ["Transient"]
+[[lean_lib]]
+name = "Transient"

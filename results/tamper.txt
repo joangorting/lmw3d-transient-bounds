@@ -1,0 +1,74 @@
+header HEADER field0
+header HEADER field1
+header HEADER field2
+header HEADER field3
+header SHORT header cut
+header CASE identity
+header TRUNCATED state cut
+header SHORT no end tick
+static Q q0
+static Q q1
+static Q q2
+static Q q3
+static EXTRA suffix
+static TRUNCATED witness cut
+static INITIAL flux
+static ANCHOR anchor0
+static STATIC_POS positive0
+static STATIC_SIGN sign0
+static ANCHOR anchor1
+static STATIC_POS positive1
+static STATIC_SIGN sign1
+static ANCHOR anchor2
+static STATIC_POS positive2
+static STATIC_SIGN sign2
+static ANCHOR anchor3
+static STATIC_POS positive3
+static STATIC_SIGN sign3
+time TIME end0
+time TIME end1
+time TIME end2
+time TIME end3
+time TIME end4
+path TRUNCATED last byte
+path VALUE control0
+path VALUE control1
+path VALUE control2
+path VALUE control3
+path INERT reflector
+path INIT_GAP initial source
+path CONTROL zero0
+path DEFECT spike0
+path CONTROL zero1
+path DEFECT spike1
+path CONTROL zero3
+path DEFECT spike3
+path CONTROL zero5
+path DEFECT spike5
+parked INIT_GAP cpp center
+parked INIT_GAP python center
+parked INIT_GAP cpp diagonal
+parked INIT_GAP python diagonal
+parked INIT_GAP cpp axis
+parked INIT_GAP python axis
+parked INIT_GAP cpp neighbor
+parked INIT_GAP python neighbor
+parity COUNT empty
+parity FIELDS short
+parity PARTITION end
+parity COST negative
+parity COST_PARITY cost delta
+parity POWER_PARITY power delta
+parity PAIR reversed
+threshold ANTS_5 5
+threshold ANTS_10 10
+threshold ANTS_20 20
+threshold ANTS_30 30
+threshold ANTS_40 40
+threshold ANTS_50 50
+threshold ANTS_60 60
+threshold K_GATE k
+threshold OLD_WIDTH peak
+threshold CUSP peak
+threshold FAMILY peak
+PASS 73 {'header': 8, 'static': 19, 'time': 5, 'path': 15, 'parked': 8, 'parity': 7, 'threshold': 11}

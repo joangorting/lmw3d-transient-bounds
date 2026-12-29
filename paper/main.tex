@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,booktabs,xcolor,tikz}
+\definecolor{sea}{HTML}{075D65}
+\definecolor{ink}{HTML}{16344C}
+\definecolor{band}{HTML}{B6E3DD}
+\definecolor{ember}{HTML}{C4421A}
+\input{tables}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\running}[2]{\noindent\textcolor{sea}{\sffamily\bfseries #1}\hfill
+{\sffamily\small LMW3D \quad / \quad RC2 \quad / \quad #2}\par
+\vspace{-5pt}\textcolor{sea}{\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\pagecolor{white}\color{ink}
+\raggedbottom
+\running{COMPUTATIONAL REACTOR PHYSICS}{01}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}
+Continuous-time power bounds for the\\[3pt]
+three-dimensional LMW transient\par}
+{\sffamily Anders Houlberg \quad\textcolor{sea}{ORCID 0009-0001-5943-3957}\hfill v1.0.0 RC2\par}
+\heading{Peak power on the fine mesh}
+For the stated discretization of the Langenbuch--Maurer--Werner problem,
+the maximum of total fission power divided by its initial value is
+\textbf{\nomPeak}. Every maximizing time lies in \timeSpan{} seconds.
+The time interval covers the entire 60-second transient. Each of the 117
+assembly positions contains $4\times4$ radial cells on each of 40 planes.
+
+\begin{center}
+\begin{tikzpicture}[x=0.246cm,y=3.0cm,font=\sffamily\small]
+\foreach \p in {0.4,0.8,1.2,1.6} {
+ \draw[black!14] (0,\p)--(60,\p);
+ \node[left,ink] at (0,\p) {\p};}
+\foreach \t in {0,10,20,30,40,50,60}
+ \node[below,ink] at (\t,0.25) {\t};
+\input{curve}
+\node[above right,ink] at (0,1.82) {Relative power};
+\node[above left,ink] at (60,1.82) {Time in seconds};
+\fill[white] (39.5,1.30) rectangle (60,1.80);
+\draw[sea,very thick] (40,1.72)--(43,1.72);
+\node[right] at (43,1.72) {Nominal speed};
+\fill[band] (40,1.50) rectangle (43,1.60);
+\node[right] at (43,1.55) {Speed family};
+\fill[ember] (41.5,1.38) circle (1.7pt);
+\node[right] at (43,1.38) {Ants, 2 cm axial};
+\end{tikzpicture}
+\end{center}
+{\small The shaded region covers independent bank speeds from 2.85 to
+3.15 cm/s. The drawing samples the bounds every quarter second. The
+piecewise polynomial data in the companion files define the enclosure.}
+
+\heading{External comparison}
+The Ants column gives the published power density in W/cm$^3$ [3].
+Divide by 150 to compare with the nominal enclosures. The right column
+bounds the larger endpoint error relative to the printed ratio, rounded up.
+\begin{center}
+\small
+\begin{tabular}{rrcr}
+\toprule
+Seconds & Ants & Relative power interval & Error bound\\
+\midrule
+\powerRows
+\bottomrule
+\end{tabular}
+\end{center}
+Agreement tests the model against one published calculation. This
+certificate covers time and the specified speed range for a spatially
+discrete model. It supplies no bound on spatial PDE error or reactor safety.
+\newpage
+\running{MODEL AND MESH}{02}
+\heading{Four compositions and two moving banks}
+The no-feedback model [1--3] uses Smith's four compositions. At 20 cm
+pitch the $11\times11$ grid omits four corners. Of 117 positions, 77
+contain fuel between 20 and 180 cm. Smith's Fig.~\mbox{A4-13} shows all nine
+rod columns at composition 2 from 180 to 200 cm. The rest of
+the upper reflector and the entire lower reflector use composition 4.
+Power includes each fissionable cell at its own volume, including these
+upper segments, both initially and during motion. All exposed faces have
+zero flux. The Opus scan audit confirmed Fig.~A4-12 and Table~A4-14.
+
+Let $F_i(t)$ be the production row in cell $i$, $q=1/k_0$, and
+$Z_j=\lambda_j C_j/\beta_j$. With $G_g$ denoting leakage minus
+absorption and removal, the equations are
+\[
+\begin{aligned}
+\dot\phi_1&=v_1\big[G_1\phi_1+(1-\beta)qF\phi+\textstyle\sum_j\beta_j Z_j\big],\\
+\dot\phi_2&=v_2[G_2\phi_2+\Sigma_{12}\phi_1],\qquad
+\dot Z_j=\lambda_j(qF\phi-Z_j).
+\end{aligned}
+\]
+The six delayed sources start at equilibrium. The initial flux solves
+the critical problem on each mesh. At nominal speed, the first bank
+withdraws 80 cm from height 100 cm beginning at zero. The second bank
+descends 120 cm from 180 cm beginning at 7.5 s. Both stop at their
+travel limits. Each partially rodded cell uses the exact volume fraction.
+Smith's two fast production entries differ by $10^{-9}$ per cm.
+Retaining that difference makes both the generator and the power
+functional time dependent.
+
+\heading{Refinement and sensitivity}
+The first five rows give radial subdivisions per direction, flux layers
+and rod averaging depth in cm. The last three use the fine mesh and
+change only the schedule. The last column counts polynomial pieces.
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccr}
+\toprule
+Case & Continuous peak & Relative power at 60 s & Pieces\\
+\midrule
+\peakRows
+\bottomrule
+\end{tabular}
+\end{center}
+On the fine grid, $k_0$ lies in \eigen{}, about 11.9 pcm below
+the Ants value 0.99966. Here one pcm denotes $10^{-5}$ in absolute $k$.
+In an uncertified 40-layer probe, the step from $4\times4$ to $8\times8$
+gave $k_0$ values of \probeFourK{} and \probeEightK{}. With half-second
+backward Euler steps, the respective relative powers at 60 s were
+\probeFourP{} and \probeEightP{}. This one step cannot establish monotone
+convergence or rule out residual radial discretization error.
+\newpage
+\running{CONTINUOUS VERIFICATION}{03}
+\heading{A certificate on each closed time interval}
+At each end of a proposed reciprocal criticality interval we check
+strict signed residuals for two positive vectors normalized at one fast
+cell. After deletion of the anchor, a positive supersolution makes the
+remaining loss matrix strictly diagonally dominant by positive scaling.
+Its inverse is nonnegative. Monotonicity then brackets the anchored
+flux. Opposite anchor signs give a root by continuity, and positivity
+identifies the fundamental eigenvalue. The resulting componentwise
+relative initial allowance is $\delta=2\cdot10^{-8}$.
+
+Every step ends at or before the next rod crossing or schedule change.
+On normalized time $s\in[0,1]$ over a step of duration $h$, the generator
+is affine. The proposed continuous path $y$ has degree six with shared
+endpoints. For controls $y_k$ define
+\[
+ D_k=k(y_k-y_{k-1})+(6-k)(y_{k+1}-y_k),\qquad
+ R_{jk}=hA(j)y_k-D_k\quad(j=0,1).
+\]
+Terms with zero multipliers are omitted. Degree elevation gives the
+degree-seven defect controls
+\[
+ r_k=\tfrac{7-k}{7}R_{0k}+\tfrac{k}{7}R_{1,k-1}.
+\]
+For each active entry the maximum absolute control divided by the
+smallest positive path control is bounded by the step cost $\epsilon$.
+The Bernstein convex hull property gives
+$|hAy-y'|\le\epsilon y$ pointwise. Inert components vanish exactly.
+
+Write $b=1-\sum_{\rm prior}\epsilon-s\epsilon$. For $b>0$, the paths
+$(1-\delta)by$ and $(1+\delta)y/b$ bound the exact solution.
+Indeed their signed defects have the correct signs because
+$b\epsilon y\le\epsilon y$. Nonnegative off-diagonal entries give a
+positive propagator. Comparison applies through every piece boundary.
+Bounding the initial denominator in the opposite direction yields
+rational multipliers for the normalized power controls.
+
+\heading{From two schedules to a continuum}
+Increasing withdrawal speed or decreasing insertion speed reduces the
+rodded fraction. This increases the generator entrywise and increases
+the nonnegative output row. The difference of ordered solutions has
+zero initial value and nonnegative forcing. Thus the slow-withdrawal,
+fast-insertion corner bounds power below, and the opposite corner
+bounds it above. The peak hull is \familyPeak{}. The maximum simultaneous
+pointwise width is at most \familyWidth{}.
+
+For withdrawal durations between $80/3$ and 26.7 seconds with nominal
+insertion, the peak hull is \oldPeak{}. The much larger independent
+speed range is a sensitivity experiment. It carries no probability model.
+\newpage
+\running{INTERPRETATION AND LIMITS}{04}
+\heading{How rod averaging changes the peak}
+Fix $4\times4$ radial resolution. Compare ten 20 cm flux layers with
+forty 5 cm layers. To isolate rod averaging, impose the same 20 cm
+overlap on the four fine cells within each coarse slab. The two
+refinement orders give these changes in peak power.
+\begin{center}
+\small
+\begin{tabular}{lc}
+\toprule
+Change & Certified difference\\
+\midrule
+\cuspRows
+\bottomrule
+\end{tabular}
+\end{center}
+When the flux grid changes first, the share from resolving rod overlap
+is \rodShare{}. In reverse order, exact projection of the four fine
+fractions to a single coarse flux cell gives the original fraction by
+additivity of lengths. The first change is therefore identically zero.
+This identifies the interaction between flux resolution and rod averaging.
+No order-independent physical percentage follows from the experiment.
+
+\heading{What the checks establish}
+Two implementations reconstruct the stencil and verify each proposed
+trajectory. C++20 uses directed intervals. Isolated Python uses exact
+rational static signs and outward binary64 error bounds. The released
+intervals include both outputs. A separate sanitized C++ build checks the
+same streams. Exact subdivision bounds the peak between samples.
+
+The Lean development proves conditional comparison and barrier lemmas,
+Bernstein inequalities and integer consequences of the supplied summary.
+The integer instance checks consistency of the scalar laws. It does not
+construct the real solution. Source interpretation, analytic hypotheses,
+program execution, interval arithmetic and the transfer to summary
+integers remain outside the proof kernel.
+
+\paragraph{Author and AI-Use Disclosure.}
+Anders Houlberg is the sole author. OpenAI Codex assisted with the
+implementation, mathematical arguments, checks and drafting. Claude Opus
+reviewed the source figures and identified the upper rod segments.
+The calculations concern a benchmark model and do not support
+operational decisions.
+
+\heading{References}
+{\small
+[1] S. Langenbuch, W. Maurer and W. Werner. Coarse-mesh flux-expansion
+method for the analysis of space-time effects in large light water
+reactor cores. \emph{Nuclear Science and Engineering} 63 (1977), 437--456.
+
+[2] K. S. Smith. \emph{An Analytic Nodal Method for Solving the Two-Group,
+Multidimensional, Static and Transient Neutron Diffusion Equations}.
+MIT, Nuclear Engineer and Master of Science, March 1979. Appendix A4.5.
+
+[3] A. Rintala and U. Lauranto. Time-dependent neutronics model of nodal
+neutronics program Ants. \emph{Annals of Nuclear Energy} 190 (2023),
+109868, Tables 5 and 6.
+}
+\end{document}

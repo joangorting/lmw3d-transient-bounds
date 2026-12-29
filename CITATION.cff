@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the exact candidate version and distinguish the spatial discretization from the continuous PDE."
+type: software
+title: "lmw3d-transient-bounds — Continuous-time power bounds for the three-dimensional LMW transient"
+version: "1.0.0-rc.2"
+license: MIT
+authors:
+  - family-names: Houlberg
+    given-names: Anders
+    orcid: "https://orcid.org/0009-0001-5943-3957"
